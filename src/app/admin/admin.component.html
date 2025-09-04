@@ -1,0 +1,29 @@
+<h2>Admin Dashboard</h2>
+
+<!-- Add new menu item -->
+<h3>Add New Item</h3>
+<form (ngSubmit)="addMenuItem()">
+  <input [(ngModel)]="newItem.name" name="name" placeholder="Name" required>
+  <input [(ngModel)]="newItem.description" name="description" placeholder="Description" required>
+  <input [(ngModel)]="newItem.price" name="price" type="number" placeholder="Price" required>
+  <select [(ngModel)]="newItem.category" name="category">
+    <option>Pizza</option>
+    <option>Burger</option>
+    <option>Drink</option>
+  </select>
+  <label>
+    Active: <input type="checkbox" [(ngModel)]="newItem.active" name="active">
+  </label>
+  <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<!-- Manage existing items -->
+<h3>Menu Items</h3>
+<ul>
+  <li *ngFor="let item of menuItems">
+    {{ item.name }} - {{ item.price }} ({{ item.category }})
+    <button (click)="deleteMenuItem(item.id)">Delete</button>
+  </li>
+</ul>
